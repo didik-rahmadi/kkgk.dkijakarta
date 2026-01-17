@@ -1,0 +1,265 @@
+:root {
+    /* Warna diambil dari nuansa Logo DKI Jakarta (Biru lebih gelap/Tua untuk kesan resmi) */
+    --dki-blue: #052c65; 
+    --dki-light-blue: #e3f2fd;
+    --dki-orange: #f57c00;
+    --text-dark: #333;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    background-color: #f8f9fa;
+}
+
+/* --- CSS PRELOADER UNIK (TEMA BUKU) --- */
+#global-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff; /* Latar belakang putih bersih */
+    z-index: 9999; /* Pastikan di atas semua elemen */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.6s ease-out, visibility 0.6s ease-out;
+}
+
+/* Teks Loading Berkedip */
+.loading-text {
+    color: var(--dki-blue) !important;
+    animation: pulseText 1.5s infinite ease-in-out;
+}
+
+@keyframes pulseText {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* --- CSS PRELOADER LENGKAP (Fixed: Rata Tengah) --- */
+
+#global-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.6s ease-out, visibility 0.6s ease-out;
+}
+
+/* Container agar buku & teks rapi di tengah */
+.loader-content {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Kunci agar buku rata tengah */
+}
+
+/* Teks Loading */
+.loading-text {
+    color: var(--dki-blue) !important;
+    animation: pulseText 1.5s infinite ease-in-out;
+    margin-top: 40px; /* Jarak antara buku dan teks */
+}
+
+@keyframes pulseText {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* --- ANIMASI BUKU --- */
+.book-loader {
+    --color: var(--dki-blue);
+    --duration: 6.8s;
+    width: 32px;
+    height: 12px;
+    position: relative;
+    margin: 0 auto; /* Pastikan rata tengah */
+    zoom: 1.5;
+}
+
+.book-loader .inner {
+    width: 32px;
+    height: 12px;
+    position: relative;
+    transform-origin: 2px 2px;
+    transform: rotateZ(-90deg);
+    animation: book var(--duration) ease infinite;
+}
+
+.book-loader .inner .left,
+.book-loader .inner .right {
+    width: 60px;
+    height: 4px;
+    top: 0;
+    border-radius: 2px;
+    background: var(--color);
+    position: absolute;
+}
+
+.book-loader .inner .left { right: 28px; transform-origin: 58px 2px; transform: rotateZ(90deg); animation: left var(--duration) ease infinite; }
+.book-loader .inner .right { left: 28px; transform-origin: 2px 2px; transform: rotateZ(-90deg); animation: right var(--duration) ease infinite; }
+.book-loader .inner .middle { width: 32px; height: 12px; border: 4px solid var(--color); border-top: 0; border-radius: 0 0 9px 9px; transform: translateY(2px); }
+
+.book-loader ul { margin: 0; padding: 0; list-style: none; position: absolute; left: 50%; top: 0; }
+.book-loader ul li { height: 4px; border-radius: 2px; transform-origin: 100% 2px; width: 48px; right: 0; top: -10px; position: absolute; background: var(--color); transform: rotateZ(0deg) translateX(-18px); animation-duration: var(--duration); animation-timing-function: ease; animation-iteration-count: infinite; }
+.book-loader ul li:nth-child(1) { animation-name: page-1; }
+.book-loader ul li:nth-child(2) { animation-name: page-2; }
+.book-loader ul li:nth-child(3) { animation-name: page-3; }
+.book-loader ul li:nth-child(4) { animation-name: page-4; }
+.book-loader ul li:nth-child(5) { animation-name: page-5; }
+.book-loader ul li:nth-child(6) { animation-name: page-6; }
+.book-loader ul li:nth-child(7) { animation-name: page-7; }
+.book-loader ul li:nth-child(8) { animation-name: page-8; }
+.book-loader ul li:nth-child(9) { animation-name: page-9; }
+.book-loader ul li:nth-child(10) { animation-name: page-10; }
+.book-loader ul li:nth-child(11) { animation-name: page-11; }
+.book-loader ul li:nth-child(12) { animation-name: page-12; }
+
+@keyframes page-1 { 4% { transform: rotateZ(0deg) translateX(-18px); } 13%, 54% { transform: rotateZ(180deg) translateX(-18px); } 63% { transform: rotateZ(0deg) translateX(-18px); } }
+@keyframes page-2 { 9% { transform: rotateZ(0deg) translateX(-18px); } 18%, 59% { transform: rotateZ(180deg) translateX(-18px); } 68% { transform: rotateZ(0deg) translateX(-18px); } }
+@keyframes page-3 { 14% { transform: rotateZ(0deg) translateX(-18px); } 23%, 64% { transform: rotateZ(180deg) translateX(-18px); } 73% { transform: rotateZ(0deg) translateX(-18px); } }
+@keyframes page-4 { 19% { transform: rotateZ(0deg) translateX(-18px); } 28%, 69% { transform: rotateZ(180deg) translateX(-18px); } 78% { transform: rotateZ(0deg) translateX(-18px); } }
+@keyframes page-5 { 24% { transform: rotateZ(0deg) translateX(-18px); } 33%, 74% { transform: rotateZ(180deg) translateX(-18px); } 83% { transform: rotateZ(0deg) translateX(-18px); } }
+@keyframes page-6 { 29% { transform: rotateZ(0deg) translateX(-18px); } 38%, 79% { transform: rotateZ(180deg) translateX(-18px); } 88% { transform: rotateZ(0deg) translateX(-18px); } }
+@keyframes page-7 { 34% { transform: rotateZ(0deg) translateX(-18px); } 43%, 84% { transform: rotateZ(180deg) translateX(-18px); } 93% { transform: rotateZ(0deg) translateX(-18px); } }
+@keyframes page-8 { 39% { transform: rotateZ(0deg) translateX(-18px); } 48%, 89% { transform: rotateZ(180deg) translateX(-18px); } 98% { transform: rotateZ(0deg) translateX(-18px); } }
+@keyframes page-9 { 44% { transform: rotateZ(0deg) translateX(-18px); } 53%, 94% { transform: rotateZ(180deg) translateX(-18px); } 100% { transform: rotateZ(0deg) translateX(-18px); } }
+@keyframes page-10 { 49% { transform: rotateZ(0deg) translateX(-18px); } 58%, 99% { transform: rotateZ(180deg) translateX(-18px); } 100% { transform: rotateZ(0deg) translateX(-18px); } }
+@keyframes page-11 { 54% { transform: rotateZ(0deg) translateX(-18px); } 63% { transform: rotateZ(180deg) translateX(-18px); } 100% { transform: rotateZ(0deg) translateX(-18px); } }
+@keyframes page-12 { 59% { transform: rotateZ(0deg) translateX(-18px); } 68% { transform: rotateZ(180deg) translateX(-18px); } 100% { transform: rotateZ(0deg) translateX(-18px); } }
+@keyframes left { 4% { transform: rotateZ(90deg); } 10%, 40% { transform: rotateZ(0deg); } 46%, 54% { transform: rotateZ(90deg); } 60%, 90% { transform: rotateZ(0deg); } 96% { transform: rotateZ(90deg); } }
+@keyframes right { 4% { transform: rotateZ(-90deg); } 10%, 40% { transform: rotateZ(0deg); } 46%, 54% { transform: rotateZ(-90deg); } 60%, 90% { transform: rotateZ(0deg); } 96% { transform: rotateZ(-90deg); } }
+@keyframes book { 4% { transform: rotateZ(-90deg); } 10%, 40% { transform: rotateZ(0deg); transform-origin: 2px 2px; } 40.01%, 59.99% { transform-origin: 30px 2px; } 46%, 54% { transform: rotateZ(90deg); } 60%, 90% { transform: rotateZ(0deg); transform-origin: 2px 2px; } 96% { transform: rotateZ(-90deg); } }
+/* Navbar Styling */
+.navbar {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.navbar-brand {
+    font-weight: 700;
+    color: var(--dki-blue) !important;
+}
+.nav-link {
+    color: #555;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+.nav-link:hover, .nav-link.active {
+    color: var(--dki-blue);
+}
+.btn-primary-custom {
+    background-color: var(--dki-blue);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 5px;
+    transition: all 0.3s;
+}
+.btn-primary-custom:hover {
+    background-color: #031b40;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Hero Section */
+.hero-section {
+    /* Gradient dipergelap agar teks lebih terbaca dan warna biru lebih dominan */
+    background: linear-gradient(rgba(5, 44, 101, 0.9), rgba(5, 44, 101, 0.7)), url('https://lh3.googleusercontent.com/d/1vfm_djbabYIWabOWxg2_9WxnK50zzv17');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 250px 0;
+    text-align: center;
+}
+
+/* Section Titles */
+.section-title {
+    color: var(--dki-blue);
+    font-weight: 700;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+}
+.section-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: var(--dki-orange);
+    margin: 10px auto 0;
+}
+
+/* Card Styling */
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+/* Sambutan Ketua */
+.sambutan-img {
+    border-radius: 10px;
+    box-shadow: 10px 10px 0px var(--dki-light-blue);
+}
+
+/* Footer */
+footer {
+    background-color: var(--dki-blue);
+    color: white;
+    padding: 40px 0 20px;
+}
+footer a {
+    color: #ddd;
+    text-decoration: none;
+}
+footer a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* Custom Modal Styling (Pengganti Alert) */
+.modal-header-custom {
+    background-color: var(--dki-blue);
+    color: white;
+}
+
+/* CSS Khusus Navbar di HP */
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 14px !important; /* Ukuran font lebih kecil */
+        white-space: normal !important; /* Izinkan teks turun baris */
+        line-height: 1.2; /* Jarak antar baris dirapatkan */
+        max-width: 80%; /* Agar tidak menabrak tombol menu hamburger */
+    }
+}
+
+/* --- CUSTOM BORDER FOTO --- */
+
+/* 1. Foto Profil di Struktur Organisasi (Bulat) */
+.card-body img.rounded-circle {
+    border-color: #0a58ca !important; /* Warna Biru */
+    border-width: 3px !important;     /* Ketebalan garis */
+}
+
+/* Line Clamp untuk memotong teks deskripsi kartu */
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
